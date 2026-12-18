@@ -7,13 +7,14 @@
   <meta name="description" content="Insights on cybersecurity, AI, DevOps, and the hacker mindset by Talha Majid.">
   <link rel="icon" type="image/png" href="Assets/favicon-32.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="js/site-controls.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/blog.css">
 </head>
 <body>
 
 <!-- Nav -->
-<nav class="navbar">
+<nav class="navbar" aria-label="Main navigation">
   <div class="nav-links" id="navLinks">
     <a href="index.html">Home</a>
     <a href="index.html#about">About</a>
@@ -22,7 +23,11 @@
     <a href="blog.html" class="active">Blog</a>
     <a href="index.html#contact">Contact</a>
   </div>
-  <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme"
+    aria-pressed="false"><i class="fas fa-moon" aria-hidden="true"></i></button>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu"
+    aria-controls="navLinks" aria-expanded="false"><span aria-hidden="true"></span><span
+      aria-hidden="true"></span><span aria-hidden="true"></span></button>
 </nav>
 
 <!-- Blog Hero -->
@@ -45,7 +50,7 @@
 
     <!-- Featured Post -->
     <a href="blog/how-hackers-think.html" class="featured-post" data-category="cyber">
-      <div class="fp-img"><img src="blog/images/hackers-think.png" alt="How Hackers Think"></div>
+      <div class="fp-img"><img src="blog/images/hackers-think.png" alt="How Hackers Think" fetchpriority="high"></div>
       <div class="fp-body">
         <div class="fp-badge">Featured • Cybersecurity</div>
         <h2>How Hackers Actually Think</h2>
@@ -57,7 +62,7 @@
     <!-- Blog Grid -->
     <div class="blog-grid">
       <a href="blog/password-already-broken.html" class="blog-card" data-category="cyber">
-        <div class="bc-img"><img src="blog/images/password-broken.png" alt="Password Security"></div>
+        <div class="bc-img"><img src="blog/images/password-broken.png" alt="Password Security" loading="lazy" decoding="async"></div>
         <div class="bc-body">
           <div class="bc-cat">Cybersecurity</div>
           <h3>Your Password is Already Broken</h3>
@@ -66,7 +71,7 @@
         </div>
       </a>
       <a href="blog/dev-to-cybersecurity.html" class="blog-card" data-category="cyber">
-        <div class="bc-img"><img src="blog/images/dev-to-cyber.png" alt="Dev to Cyber"></div>
+        <div class="bc-img"><img src="blog/images/dev-to-cyber.png" alt="Dev to Cyber" loading="lazy" decoding="async"></div>
         <div class="bc-body">
           <div class="bc-cat">Cybersecurity</div>
           <h3>From Web Developer to Cybersecurity</h3>
@@ -75,7 +80,7 @@
         </div>
       </a>
       <a href="blog/beginner-hacker-tools.html" class="blog-card" data-category="cyber">
-        <div class="bc-img"><img src="blog/images/hacker-tools.png" alt="Hacker Tools"></div>
+        <div class="bc-img"><img src="blog/images/hacker-tools.png" alt="Hacker Tools" loading="lazy" decoding="async"></div>
         <div class="bc-body">
           <div class="bc-cat">Cybersecurity</div>
           <h3>Top Tools Every Beginner Hacker Needs</h3>
@@ -84,7 +89,7 @@
         </div>
       </a>
       <a href="blog/ai-in-cybersecurity.html" class="blog-card" data-category="ai">
-        <div class="bc-img"><img src="blog/images/ai-cybersecurity.png" alt="AI Security"></div>
+        <div class="bc-img"><img src="blog/images/ai-cybersecurity.png" alt="AI Security" loading="lazy" decoding="async"></div>
         <div class="bc-body">
           <div class="bc-cat">AI</div>
           <h3>AI in Cybersecurity: Threat or Opportunity?</h3>
@@ -93,7 +98,7 @@
         </div>
       </a>
       <a href="blog/devsecops-simplified.html" class="blog-card" data-category="devops">
-        <div class="bc-img"><img src="blog/images/devsecops.png" alt="DevSecOps"></div>
+        <div class="bc-img"><img src="blog/images/devsecops.png" alt="DevSecOps" loading="lazy" decoding="async"></div>
         <div class="bc-body">
           <div class="bc-cat">DevOps</div>
           <h3>DevSecOps Simplified</h3>
@@ -102,7 +107,7 @@
         </div>
       </a>
       <a href="blog/how-websites-get-hacked.html" class="blog-card" data-category="cyber">
-        <div class="bc-img"><img src="blog/images/websites-hacked.png" alt="Websites Hacked"></div>
+        <div class="bc-img"><img src="blog/images/websites-hacked.png" alt="Websites Hacked" loading="lazy" decoding="async"></div>
         <div class="bc-body">
           <div class="bc-cat">Cybersecurity</div>
           <h3>How Websites Get Hacked (Real Cases)</h3>
@@ -111,7 +116,7 @@
         </div>
       </a>
       <a href="blog/why-devs-ignore-security.html" class="blog-card" data-category="devops">
-        <div class="bc-img"><img src="blog/images/devs-ignore-security.png" alt="Dev Security"></div>
+        <div class="bc-img"><img src="blog/images/devs-ignore-security.png" alt="Dev Security" loading="lazy" decoding="async"></div>
         <div class="bc-body">
           <div class="bc-cat">DevOps</div>
           <h3>Why Developers Ignore Security</h3>

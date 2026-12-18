@@ -1,39 +1,10 @@
-/* ===== LIGHT MODE ===== */
-[data-theme="light"] {
-  --bg: #f5f5f5;
-  --bg-card: #ffffff;
-  --bg-card-hover: #fafafa;
-  --border: rgba(0,0,0,0.08);
-  --text: #1a1a2e;
-  --text-muted: #52525b;
-  --accent: #0891b2;
-  --accent2: #7c3aed;
-}
-[data-theme="light"] body::before {
-  background-image:
-    linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
-}
-[data-theme="light"] .navbar {
-  background: rgba(255,255,255,0.85);
-}
+/* ===== LIGHT MODE FORM SURFACES ===== */
 [data-theme="light"] .tool-input,
 [data-theme="light"] .contact-form input,
 [data-theme="light"] .contact-form textarea,
 [data-theme="light"] .contact-form select {
   background: var(--bg);
 }
-
-/* Theme Toggle */
-.theme-toggle {
-  width: 40px; height: 40px; border-radius: 50%;
-  border: 1px solid var(--border);
-  background: transparent; color: var(--text);
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; font-size: 1.1rem; transition: all 0.3s;
-  flex-shrink: 0;
-}
-.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ===== 3D PHOTO ANIMATION ===== */
 .hero-photo { perspective: 800px; }
@@ -48,7 +19,7 @@
 
 /* ===== ANIMATED SKILL ICONS ===== */
 .logo-item {
-  transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.4s cubic-bezier(0.4,0,0.2,1), text-shadow 0.4s cubic-bezier(0.4,0,0.2,1);
   display: inline-flex; align-items: center; gap: 0.3rem;
 }
 .logo-item:hover {
@@ -57,7 +28,7 @@
   text-shadow: 0 0 15px rgba(0,229,255,0.4);
 }
 .skill-card .skill-icon {
-  transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), background-color 0.4s cubic-bezier(0.4,0,0.2,1), box-shadow 0.4s cubic-bezier(0.4,0,0.2,1);
   transform-style: preserve-3d;
 }
 .skill-card:hover .skill-icon {
@@ -144,7 +115,7 @@
 .result-card {
   padding: 2rem; border-radius: 14px; text-align: center;
   background: var(--bg-card); border: 1px solid var(--border);
-  transition: all 0.3s;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
 }
 .result-card:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,229,255,0.06); }
 .result-number {
@@ -167,7 +138,7 @@
   display: flex; align-items: center; gap: 1rem;
   padding: 1rem 1.25rem; border-radius: 12px;
   background: var(--bg-card); border: 1px solid var(--border);
-  transition: all 0.3s;
+  transition: border-color 0.3s, transform 0.3s;
 }
 .contact-item:hover { border-color: var(--accent); transform: translateX(5px); }
 .contact-item i {
@@ -185,7 +156,8 @@
 .resume-btns a {
   padding: 0.5rem 1rem; border-radius: 8px;
   border: 1px solid var(--border); font-size: 0.82rem;
-  font-weight: 500; transition: all 0.3s; color: var(--text);
+  font-weight: 500; transition: border-color 0.3s, color 0.3s, background-color 0.3s; color: var(--text);
+  min-height: 44px; display: inline-flex; align-items: center;
 }
 .resume-btns a:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,0.04); }
 
@@ -225,10 +197,10 @@
 }
 .footer-bottom .fb-copy { color: var(--text-muted); font-size: 0.8rem; }
 .footer-bottom .scroll-top {
-  width: 36px; height: 36px; border-radius: 50%;
+  width: 44px; height: 44px; border-radius: 50%;
   border: 1px solid var(--border); background: transparent;
   color: var(--text-muted); display: flex; align-items: center;
-  justify-content: center; cursor: pointer; transition: all 0.3s;
+  justify-content: center; cursor: pointer; transition: border-color 0.3s, color 0.3s;
   position: relative; z-index: 1000;
 }
 .footer-bottom .scroll-top:hover { border-color: var(--accent); color: var(--accent); }
@@ -338,7 +310,7 @@
 }
 .ttt-label i { color: var(--accent); }
 .ttt-reset {
-  width: 24px; height: 24px;
+  width: 44px; height: 44px;
   border-radius: 6px;
   border: 1px solid var(--border);
   background: transparent;
@@ -346,7 +318,7 @@
   font-size: 0.9rem;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  transition: all 0.3s;
+  transition: border-color 0.3s, color 0.3s;
   line-height: 1;
 }
 .ttt-reset:hover { border-color: var(--accent); color: var(--accent); }
@@ -372,7 +344,7 @@
   font-size: 1.2rem;
   font-weight: 800;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color 0.2s, text-shadow 0.2s, background-color 0.2s, border-color 0.2s;
   display: flex;
   align-items: center;
   justify-content: center;

@@ -55,8 +55,9 @@
   border-radius: 50px;
   border: 1px solid var(--border);
   text-decoration: none;
-  transition: all 0.3s;
+  transition: transform 0.3s, color 0.3s, border-color 0.3s;
   margin-bottom: 2rem;
+  min-height: 44px;
 }
 .blog-back:hover {
   color: var(--accent);
@@ -193,6 +194,7 @@ footer .footer-content {
   flex-wrap: wrap;
 }
 .blog-filters button {
+  min-height: 44px;
   padding: 0.5rem 1.2rem;
   border-radius: 50px;
   border: 1px solid var(--border);
@@ -202,7 +204,7 @@ footer .footer-content {
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 .blog-filters button:hover,
 .blog-filters button.active {
@@ -223,7 +225,7 @@ footer .footer-content {
   margin-bottom: 2.5rem;
   text-decoration: none;
   color: inherit;
-  transition: all 0.3s;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
 }
 .featured-post:hover {
   border-color: var(--accent);
@@ -286,7 +288,7 @@ footer .footer-content {
   overflow: hidden;
   background: var(--bg-card);
   border: 1px solid var(--border);
-  transition: all 0.3s;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
 }
 .blog-card:hover {
   border-color: var(--accent);
@@ -354,6 +356,11 @@ footer .footer-content {
   color: var(--text-muted);
   font-size: 1rem;
   transition: color 0.3s;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .footer-socials a:hover {
   color: var(--accent);
