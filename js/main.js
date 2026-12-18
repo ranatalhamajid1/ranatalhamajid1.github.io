@@ -487,25 +487,53 @@ if (contactForm) {
   });
 }
 
-/* ===== BLOG FILTERS ===== */
-document.querySelectorAll('.blog-filters button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.blog-filters button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const cat = btn.dataset.category;
-    const fp = document.querySelector('.featured-post');
-    if (fp) fp.style.display = (cat === 'all' || fp.dataset.category === cat) ? 'grid' : 'none';
-    document.querySelectorAll('.blog-card').forEach(card => {
-      if (cat === 'all' || card.dataset.category === cat) {
-        card.style.display = 'block';
-        setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 50);
-      } else {
-        card.style.opacity = '0'; card.style.transform = 'translateY(15px)';
-        setTimeout(() => card.style.display = 'none', 300);
-      }
+/* ===== BLOG SEARCH AND FILTERS ===== */
+const blogSearch = document.getElementById('blogSearch');
+const blogResults = document.getElementById('blogResults');
+const blogEmpty = document.getElementById('blogEmpty');
+const blogPosts = [...document.querySelectorAll('#blogPosts .featured-post, #blogPosts .blog-card')];
+const blogFilterButtons = [...document.querySelectorAll('.blog-filters button')];
+
+if (blogSearch && blogResults && blogEmpty) {
+  let activeCategory = 'all';
+
+  const updateBlogPosts = () => {
+    const query = blogSearch.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    blogPosts.forEach(post => {
+      const title = post.querySelector('h2, h3')?.textContent || '';
+      const category = post.querySelector('.fp-badge, .bc-cat')?.textContent || '';
+      const description = post.querySelector('.fp-body p, .bc-desc')?.textContent || '';
+      const matchesCategory = activeCategory === 'all' || post.dataset.category === activeCategory;
+      const matchesQuery = `${title} ${category} ${description}`.toLowerCase().includes(query);
+      const isVisible = matchesCategory && matchesQuery;
+
+      post.hidden = !isVisible;
+      if (isVisible) visibleCount++;
+    });
+
+    blogEmpty.hidden = visibleCount > 0;
+    blogResults.textContent = query || activeCategory !== 'all'
+      ? `Showing ${visibleCount} of ${blogPosts.length} articles`
+      : `Showing all ${blogPosts.length} articles`;
+  };
+
+  blogFilterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      activeCategory = button.dataset.category || 'all';
+      blogFilterButtons.forEach(filterButton => {
+        const isActive = filterButton === button;
+        filterButton.classList.toggle('active', isActive);
+        filterButton.setAttribute('aria-pressed', String(isActive));
+      });
+      updateBlogPosts();
     });
   });
-});
+
+  blogSearch.addEventListener('input', updateBlogPosts);
+  updateBlogPosts();
+}
 
 /* ===== SMOOTH SCROLL ===== */
 document.querySelectorAll('a[href^="#"]').forEach(a => {
