@@ -53,6 +53,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
+  <script src="js/site-controls.js"></script>
+
   <!-- Favicons -->
   <link rel="icon" type="image/png" sizes="32x32" href="Assets/favicon-32.png">
   <link rel="apple-touch-icon" href="Assets/favicon-rounded.png">
@@ -81,10 +83,11 @@
       <a href="#certs">Certs</a>
       <a href="#contact">Contact</a>
     </div>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light theme"><i
-        class="fas fa-moon"></i></button>
-    <div class="nav-toggle" id="navToggle" role="button" aria-label="Toggle navigation menu" aria-expanded="false"
-      tabindex="0"><span></span><span></span><span></span></div>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme"
+      aria-pressed="false"><i class="fas fa-moon" aria-hidden="true"></i></button>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu"
+      aria-controls="navLinks" aria-expanded="false"><span aria-hidden="true"></span><span
+        aria-hidden="true"></span><span aria-hidden="true"></span></button>
   </nav>
 
   <!-- ===== HERO ===== -->
@@ -570,17 +573,17 @@
                   <span class="ttt-label"><i class="fas fa-gamepad"></i> Quick Break — Tic Tac Toe</span>
                   <button class="ttt-reset" id="tttReset" aria-label="Reset game">↻</button>
                 </div>
-                <div class="ttt-status" id="tttStatus">Your turn (X)</div>
-                <div class="ttt-board" id="tttBoard">
-                  <button class="ttt-cell" data-i="0"></button>
-                  <button class="ttt-cell" data-i="1"></button>
-                  <button class="ttt-cell" data-i="2"></button>
-                  <button class="ttt-cell" data-i="3"></button>
-                  <button class="ttt-cell" data-i="4"></button>
-                  <button class="ttt-cell" data-i="5"></button>
-                  <button class="ttt-cell" data-i="6"></button>
-                  <button class="ttt-cell" data-i="7"></button>
-                  <button class="ttt-cell" data-i="8"></button>
+                <div class="ttt-status" id="tttStatus" role="status" aria-live="polite" aria-atomic="true">Your turn (X)</div>
+                <div class="ttt-board" id="tttBoard" role="group" aria-label="Tic-tac-toe board">
+                  <button class="ttt-cell" data-i="0" aria-label="Row 1, column 1, empty"></button>
+                  <button class="ttt-cell" data-i="1" aria-label="Row 1, column 2, empty"></button>
+                  <button class="ttt-cell" data-i="2" aria-label="Row 1, column 3, empty"></button>
+                  <button class="ttt-cell" data-i="3" aria-label="Row 2, column 1, empty"></button>
+                  <button class="ttt-cell" data-i="4" aria-label="Row 2, column 2, empty"></button>
+                  <button class="ttt-cell" data-i="5" aria-label="Row 2, column 3, empty"></button>
+                  <button class="ttt-cell" data-i="6" aria-label="Row 3, column 1, empty"></button>
+                  <button class="ttt-cell" data-i="7" aria-label="Row 3, column 2, empty"></button>
+                  <button class="ttt-cell" data-i="8" aria-label="Row 3, column 3, empty"></button>
                 </div>
               </div>
             </div>
@@ -833,7 +836,7 @@
                 aria-label="Email address to check">
               <button class="tool-btn" id="emailCheckBtn" aria-label="Scan email for breaches">Scan</button>
             </div>
-            <div class="tool-result" id="emailResult"><span style="color:var(--text-muted)">Results will appear
+            <div class="tool-result" id="emailResult" role="status" aria-live="polite" aria-atomic="true"><span style="color:var(--text-muted)">Results will appear
                 here...</span></div>
             <div class="tool-disclaimer"><i class="fas fa-info-circle"></i> Educational simulation — does not query real
               breach databases. Use haveibeenpwned.com for actual checks.</div>
@@ -845,7 +848,8 @@
             <p>Analyzes password entropy, character diversity, and estimated brute-force crack time.</p>
             <input type="text" class="tool-input" id="passwordInput" placeholder="Enter a password to test"
               style="margin-bottom:1rem;width:100%" aria-label="Password to analyze" autocomplete="off">
-            <div class="strength-meter" role="meter" aria-label="Password strength meter">
+            <div class="strength-meter" id="strengthMeter" role="meter" aria-label="Password strength meter"
+              aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="No password entered">
               <div class="bar"></div>
               <div class="bar"></div>
               <div class="bar"></div>
@@ -854,6 +858,7 @@
             </div>
             <div class="tool-result" id="passwordResult"><span style="color:var(--text-muted)">Enter a password to
                 analyze...</span></div>
+            <span class="sr-only" id="passwordAnnouncement" role="status" aria-live="polite"></span>
             <div class="tool-disclaimer"><i class="fas fa-lock"></i> Your password is never stored or transmitted. All
               analysis happens locally in your browser.</div>
           </div>
@@ -867,7 +872,7 @@
                 aria-label="Domain to scan">
               <button class="tool-btn" id="headerCheckBtn" aria-label="Scan security headers">Analyze</button>
             </div>
-            <div class="tool-result" id="headerResult"><span style="color:var(--text-muted)">Results will appear
+            <div class="tool-result" id="headerResult" role="status" aria-live="polite" aria-atomic="true"><span style="color:var(--text-muted)">Results will appear
                 here...</span></div>
             <div class="tool-disclaimer"><i class="fas fa-info-circle"></i> Educational demonstration — shows ideal
               security header configuration for any domain.</div>
@@ -1122,14 +1127,17 @@
               </div>
               <div class="form-group">
                 <label for="contactName">Your Name</label>
-                <input type="text" name="name" id="contactName" placeholder="John Smith" required minlength="2"
+                <input type="text" name="name" id="contactName" placeholder="John Smith"
+                  aria-errormessage="contactNameError"
+                  required minlength="2"
                   maxlength="100">
-                <span class="error-msg">Please enter your name (at least 2 characters)</span>
+                <span class="error-msg" id="contactNameError">Please enter your name (at least 2 characters)</span>
               </div>
               <div class="form-group">
                 <label for="contactEmailInput">Your Email</label>
-                <input type="email" name="email" id="contactEmailInput" placeholder="john@example.com" required>
-                <span class="error-msg">Please enter a valid email address</span>
+                <input type="email" name="email" id="contactEmailInput" placeholder="john@example.com"
+                  aria-errormessage="contactEmailError" required>
+                <span class="error-msg" id="contactEmailError">Please enter a valid email address</span>
               </div>
               <div class="full-width form-group">
                 <label for="contactService">How Can I Help?</label>
@@ -1146,13 +1154,14 @@
               <div class="full-width form-group">
                 <label for="contactMessage">Message</label>
                 <textarea name="message" id="contactMessage" rows="5"
-                  placeholder="Tell me about your project or opportunity..." required minlength="10"
+                  placeholder="Tell me about your project or opportunity..." aria-errormessage="contactMessageError"
+                  required minlength="10"
                   maxlength="2000"></textarea>
-                <span class="error-msg">Please enter a message (at least 10 characters)</span>
+                <span class="error-msg" id="contactMessageError">Please enter a message (at least 10 characters)</span>
               </div>
               <button type="submit" class="btn btn-fill full-width" id="contactSubmitBtn"><i
                   class="fas fa-paper-plane"></i> Send Message</button>
-              <div class="form-status" id="formStatus"></div>
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
             </form>
           </div>
         </div>
@@ -1198,38 +1207,40 @@
   </footer>
 
   <!-- Rocket Scroll Widget (SpaceX-style) -->
-  <div class="rocket-widget" id="rocketWidget" aria-hidden="true">
-    <div class="rocket-label-wrap">
+  <button class="rocket-widget" id="rocketWidget" type="button" aria-label="Open portfolio chat"
+    aria-controls="rocketChat" aria-expanded="false">
+    <span class="rocket-label-wrap" aria-hidden="true">
       <span class="rocket-label" id="rocketLabel">Liftoff</span>
-    </div>
-    <div class="rocket-body" id="rocketBody">
-      <div class="rocket-flame" id="rocketFlame"></div>
-      <div class="rocket-icon" id="rocketIcon">🚀</div>
-    </div>
-    <div class="rocket-pad" id="rocketPad">
-      <div class="pad-bar pad-bar-1"></div>
-      <div class="pad-bar pad-bar-2"></div>
-    </div>
-    <div class="rocket-progress">
-      <div class="rocket-progress-fill" id="rocketProgress"></div>
-    </div>
-  </div>
+    </span>
+    <span class="rocket-body" id="rocketBody" aria-hidden="true">
+      <span class="rocket-flame" id="rocketFlame"></span>
+      <span class="rocket-icon" id="rocketIcon">🚀</span>
+    </span>
+    <span class="rocket-pad" id="rocketPad" aria-hidden="true">
+      <span class="pad-bar pad-bar-1"></span>
+      <span class="pad-bar pad-bar-2"></span>
+    </span>
+    <span class="rocket-progress" aria-hidden="true">
+      <span class="rocket-progress-fill" id="rocketProgress"></span>
+    </span>
+  </button>
 
   <!-- Rocket Chat -->
-  <div class="rocket-chat" id="rocketChat" role="dialog" aria-label="Chat assistant">
+  <div class="rocket-chat" id="rocketChat" role="dialog" aria-labelledby="rocketChatTitle"
+    aria-describedby="rocketChatSubtitle">
     <div class="rc-header">
-      <span class="rc-title">Rocket Chat</span>
-      <span class="rc-subtitle">Ask me about Talha</span>
-      <button class="rc-close" id="rocketClose" aria-label="Close chat">&times;</button>
+      <span class="rc-title" id="rocketChatTitle">Rocket Chat</span>
+      <span class="rc-subtitle" id="rocketChatSubtitle">Ask me about Talha</span>
+      <button class="rc-close" id="rocketClose" type="button" aria-label="Close chat">&times;</button>
     </div>
-    <div class="rc-body" id="rcBody">
+    <div class="rc-body" id="rcBody" role="log" aria-label="Chat messages">
       <div class="rc-msg bot">Hey! I'm Talha's portfolio assistant. Ask me about his skills, projects, certifications,
         or cybersecurity experience.</div>
     </div>
     <div class="rc-input">
       <input type="text" id="rcInput" placeholder="Ask about skills, projects, or certifications..."
         aria-label="Type your question">
-      <button class="rc-send" id="rcSend" aria-label="Send message">Send</button>
+      <button class="rc-send" id="rcSend" type="button" aria-label="Send message">Send</button>
     </div>
   </div>
 
@@ -1242,7 +1253,14 @@
       const wins = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
       let over = false;
       function check(p) { return wins.find(w => w.every(i => b[i] === p)); }
-      function render() { cells.forEach((c, i) => { c.textContent = b[i]; c.className = 'ttt-cell' + (b[i] === 'X' ? ' x' : '') + (b[i] === 'O' ? ' o' : ''); c.disabled = b[i] !== '' || over; }); }
+      function render() {
+        cells.forEach((c, i) => {
+          c.textContent = b[i];
+          c.setAttribute('aria-label', `Row ${Math.floor(i / 3) + 1}, column ${i % 3 + 1}, ${b[i] || 'empty'}`);
+          c.className = 'ttt-cell' + (b[i] === 'X' ? ' x' : '') + (b[i] === 'O' ? ' o' : '');
+          c.disabled = b[i] !== '' || over;
+        });
+      }
       function ai() {
         if (over) return;
         // try to win

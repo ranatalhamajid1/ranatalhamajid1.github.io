@@ -1,31 +1,3 @@
-/* ===== NAVBAR ===== */
-const navToggle = document.getElementById('navToggle');
-const navLinks = document.getElementById('navLinks');
-
-navToggle?.addEventListener('click', () => {
-  navToggle.classList.toggle('active');
-  navLinks.classList.toggle('active');
-  navToggle.setAttribute('aria-expanded', navLinks.classList.contains('active'));
-});
-
-// Close nav on link click
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    navToggle?.classList.remove('active');
-    navLinks?.classList.remove('active');
-    navToggle?.setAttribute('aria-expanded', 'false');
-  });
-});
-
-// Close nav on Escape key
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && navLinks?.classList.contains('active')) {
-    navToggle?.classList.remove('active');
-    navLinks.classList.remove('active');
-    navToggle?.setAttribute('aria-expanded', 'false');
-  }
-});
-
 /* Active nav on scroll (debounced) */
 const sections = document.querySelectorAll('section[id]');
 let scrollTicking = false;
@@ -51,61 +23,43 @@ if (sections.length > 0) {
   });
 }
 
-/* ===== DARK / LIGHT MODE ===== */
-const themeToggle = document.getElementById('themeToggle');
-if (themeToggle) {
-  const saved = localStorage.getItem('theme');
-  if (saved === 'light') {
-    document.documentElement.setAttribute('data-theme', 'light');
-    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-  }
-  themeToggle.addEventListener('click', () => {
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    if (isLight) {
-      document.documentElement.removeAttribute('data-theme');
-      themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.setAttribute('data-theme', 'light');
-      themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-      localStorage.setItem('theme', 'light');
-    }
-  });
-}
-
 /* ===== TYPING EFFECT (name + roles) ===== */
 const typedNameEl = document.getElementById('typedName');
 const typedRoleEl = document.getElementById('typedRole');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const name = 'Talha Majid';
+const roles = [
+  'Cybersecurity Specialist',
+  'Full Stack Developer',
+  'DevSecOps Learner',
+  'Penetration Testing Enthusiast',
+  'Secure Code Advocate',
+  'CS @ UET Taxila'
+];
 
-if (typedNameEl) {
-  const name = 'Talha Majid';
+if (prefersReducedMotion) {
+  if (typedNameEl) typedNameEl.textContent = name;
+  if (typedRoleEl) typedRoleEl.textContent = roles[0];
+} else if (typedNameEl || typedRoleEl) {
   let ni = 0;
+  let ri = 0;
+  let ci = 0;
+  let deleting = false;
+
   function typeName() {
-    if (ni <= name.length) {
+    if (!typedNameEl) {
+      typeRole();
+    } else if (ni <= name.length) {
       typedNameEl.textContent = name.slice(0, ni);
       ni++;
       setTimeout(typeName, 100);
     } else {
-      setTimeout(startRoleTyping, 500);
+      setTimeout(typeRole, 500);
     }
   }
-  typeName();
-}
-
-if (typedRoleEl) {
-  const roles = [
-    'Cybersecurity Specialist',
-    'Full Stack Developer',
-    'DevSecOps Learner',
-    'Penetration Testing Enthusiast',
-    'Secure Code Advocate',
-    'CS @ UET Taxila'
-  ];
-  let ri = 0, ci = 0, deleting = false;
-
-  function startRoleTyping() { typeRole(); }
 
   function typeRole() {
+    if (!typedRoleEl) return;
     const current = roles[ri];
     if (!deleting) {
       typedRoleEl.textContent = current.slice(0, ci + 1);
@@ -127,6 +81,9 @@ if (typedRoleEl) {
       setTimeout(typeRole, 30);
     }
   }
+
+  if (typedNameEl) typeName();
+  else typeRole();
 }
 
 /* ===== SCROLL REVEAL ===== */
@@ -191,10 +148,10 @@ function updateRocket() {
   
   const scrollTop = window.scrollY;
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const scrollPct = (scrollTop / docHeight) * 100;
+  const scrollPct = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
   
   // Update progress bar
-  if (rocketProgress) rocketProgress.style.width = scrollPct + '%';
+  if (rocketProgress) rocketProgress.style.transform = `scaleX(${scrollPct / 100})`;
   
   // Find current mission stage
   let current = missionStages[0];
@@ -233,7 +190,12 @@ updateRocket(); // Initial state
 // Click rocket to open chat
 if (rocketWidget) {
   rocketWidget.addEventListener('click', () => {
-    if (rocketChat) rocketChat.classList.add('open');
+    if (!rocketChat) return;
+    const isOpen = !rocketChat.classList.contains('open');
+    rocketChat.classList.toggle('open', isOpen);
+    rocketWidget.setAttribute('aria-expanded', String(isOpen));
+    rocketWidget.setAttribute('aria-label', isOpen ? 'Close portfolio chat' : 'Open portfolio chat');
+    if (isOpen) rcInput?.focus();
   });
 }
 
@@ -241,8 +203,20 @@ if (rocketClose) {
   rocketClose.addEventListener('click', (e) => {
     e.stopPropagation();
     if (rocketChat) rocketChat.classList.remove('open');
+    rocketWidget?.setAttribute('aria-expanded', 'false');
+    rocketWidget?.setAttribute('aria-label', 'Open portfolio chat');
+    rocketWidget?.focus();
   });
 }
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && rocketChat?.classList.contains('open')) {
+    rocketChat.classList.remove('open');
+    rocketWidget?.setAttribute('aria-expanded', 'false');
+    rocketWidget?.setAttribute('aria-label', 'Open portfolio chat');
+    rocketWidget?.focus();
+  }
+});
 
 /* ===== ROCKET CHATBOT RESPONSES (Engineering-focused) ===== */
 const rcInput = document.getElementById('rcInput');
@@ -300,6 +274,8 @@ rcInput?.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendChat()
 /* ===== PASSWORD STRENGTH ANALYZER ===== */
 const pwdInput = document.getElementById('passwordInput');
 const pwdResult = document.getElementById('passwordResult');
+const strengthMeter = document.getElementById('strengthMeter');
+const passwordAnnouncement = document.getElementById('passwordAnnouncement');
 const strengthBars = document.querySelectorAll('.strength-meter .bar');
 
 if (pwdInput) {
@@ -321,6 +297,9 @@ if (pwdInput) {
       'Good entropy — resistant to most automated attacks.',
       'Excellent — high entropy with mixed character types. Well done!'
     ];
+    const level = levels[score] || 'Very Weak';
+    strengthMeter?.setAttribute('aria-valuenow', String(score));
+    strengthMeter?.setAttribute('aria-valuetext', pwd.length ? level : 'No password entered');
     strengthBars.forEach((bar, i) => { bar.style.background = i < score ? colors[score] : 'rgba(255,255,255,0.08)'; });
     if (!pwd.length) {
       pwdResult.innerHTML = '<span style="color:var(--text-muted)">Enter a password to analyze...</span>';
@@ -338,7 +317,13 @@ if (pwdInput) {
     else if (secs < 31536000) time = Math.ceil(secs/86400)+' days';
     else if (secs < 31536000*100) time = Math.ceil(secs/31536000)+' years';
     else time = 'centuries';
-    pwdResult.innerHTML = `<div style="color:${colors[score]};font-weight:600;margin-bottom:4px">${levels[score]}</div><div style="color:var(--text-muted);font-size:0.82rem">Crack time: <strong style="color:${colors[score]}">${time}</strong> · Entropy: <strong style="color:${colors[score]}">${entropy.toFixed(1)} bits</strong></div><div style="color:var(--text-muted);font-size:0.78rem;margin-top:4px">${descriptions[score]}</div>`;
+    pwdResult.innerHTML = `<div style="color:${colors[score]};font-weight:600;margin-bottom:4px">${level}</div><div style="color:var(--text-muted);font-size:0.82rem">Crack time: <strong style="color:${colors[score]}">${time}</strong> · Entropy: <strong style="color:${colors[score]}">${entropy.toFixed(1)} bits</strong></div><div style="color:var(--text-muted);font-size:0.78rem;margin-top:4px">${descriptions[score]}</div>`;
+  });
+
+  pwdInput.addEventListener('change', () => {
+    if (passwordAnnouncement) {
+      passwordAnnouncement.textContent = `Password strength: ${strengthMeter?.getAttribute('aria-valuetext') || 'No password entered'}`;
+    }
   });
 }
 
@@ -359,6 +344,7 @@ if (emailBtn) {
     
     // Loading state
     result.innerHTML = '<div class="tool-loading"><div class="spinner"></div> Scanning breach databases...</div>';
+    result.setAttribute('aria-busy', 'true');
     emailBtn.disabled = true;
     emailBtn.textContent = 'Scanning...';
     
@@ -377,6 +363,7 @@ if (emailBtn) {
       
       emailBtn.disabled = false;
       emailBtn.textContent = 'Scan';
+      result.setAttribute('aria-busy', 'false');
     }, 2000);
   });
 }
@@ -396,6 +383,7 @@ if (headerBtn) {
     
     // Loading state
     result.innerHTML = '<div class="tool-loading"><div class="spinner"></div> Analyzing security headers for ' + domain + '...</div>';
+    result.setAttribute('aria-busy', 'true');
     headerBtn.disabled = true;
     headerBtn.textContent = 'Analyzing...';
     
@@ -420,6 +408,7 @@ if (headerBtn) {
       
       headerBtn.disabled = false;
       headerBtn.textContent = 'Analyze';
+      result.setAttribute('aria-busy', 'false');
     }, 2500);
   });
 }
@@ -427,6 +416,16 @@ if (headerBtn) {
 /* ===== CONTACT FORM WITH VALIDATION & HONEYPOT ===== */
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
+  const name = contactForm.querySelector('input[name="name"]');
+  const email = contactForm.querySelector('input[name="email"]');
+  const message = contactForm.querySelector('textarea[name="message"]');
+  [name, email, message].forEach(field => {
+    field.addEventListener('input', () => {
+      field.classList.remove('invalid');
+      field.removeAttribute('aria-invalid');
+    });
+  });
+
   contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
     
@@ -444,36 +443,37 @@ if (contactForm) {
     }
     
     // Validate fields
-    const name = contactForm.querySelector('input[name="name"]');
-    const email = contactForm.querySelector('input[name="email"]');
-    const message = contactForm.querySelector('textarea[name="message"]');
     let valid = true;
     
     // Clear previous validation
-    contactForm.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+    contactForm.querySelectorAll('.invalid').forEach(el => {
+      el.classList.remove('invalid');
+      el.removeAttribute('aria-invalid');
+    });
     
     if (!name.value.trim() || name.value.trim().length < 2) {
       name.classList.add('invalid');
+      name.setAttribute('aria-invalid', 'true');
       valid = false;
     }
     
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!email.value.trim() || !emailRegex.test(email.value.trim())) {
       email.classList.add('invalid');
+      email.setAttribute('aria-invalid', 'true');
       valid = false;
     }
     
     if (!message.value.trim() || message.value.trim().length < 10) {
       message.classList.add('invalid');
+      message.setAttribute('aria-invalid', 'true');
       valid = false;
     }
     
-    if (!valid) return;
-    
-    // Remove invalid state on input
-    [name, email, message].forEach(field => {
-      field.addEventListener('input', () => field.classList.remove('invalid'), { once: true });
-    });
+    if (!valid) {
+      contactForm.querySelector('.invalid')?.focus();
+      return;
+    }
     
     // Submit via mailto
     const fd = new FormData(contactForm);
