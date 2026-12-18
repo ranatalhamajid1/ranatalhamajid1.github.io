@@ -40,27 +40,39 @@
 <section style="padding-top:0">
   <div class="container">
 
-    <!-- Filters -->
-    <div class="blog-filters">
-      <button class="active" data-category="all">All Posts</button>
-      <button data-category="cyber">Cybersecurity</button>
-      <button data-category="ai">AI</button>
-      <button data-category="devops">DevOps</button>
+    <!-- Search and filters -->
+    <div class="blog-controls">
+      <div class="blog-search">
+        <label for="blogSearch">Search articles</label>
+        <input id="blogSearch" type="search" placeholder="Search by title, topic, or summary"
+          aria-controls="blogPosts" autocomplete="off">
+      </div>
+      <div class="blog-filters" role="group" aria-label="Filter articles by topic">
+        <button class="active" type="button" data-category="all" aria-controls="blogPosts"
+          aria-pressed="true">All Posts</button>
+        <button type="button" data-category="cyber" aria-controls="blogPosts" aria-pressed="false">Cybersecurity</button>
+        <button type="button" data-category="ai" aria-controls="blogPosts" aria-pressed="false">AI</button>
+        <button type="button" data-category="devops" aria-controls="blogPosts" aria-pressed="false">DevOps</button>
+      </div>
+      <p class="blog-results" id="blogResults" role="status" aria-live="polite" aria-atomic="true">Showing all 8 articles</p>
     </div>
 
-    <!-- Featured Post -->
-    <a href="blog/how-hackers-think.html" class="featured-post" data-category="cyber">
-      <div class="fp-img"><img src="blog/images/hackers-think.png" alt="How Hackers Think" fetchpriority="high"></div>
-      <div class="fp-body">
-        <div class="fp-badge">Featured • Cybersecurity</div>
-        <h2>How Hackers Actually Think</h2>
-        <p>It's not about the hoodie. It's about the mindset. Hackers see systems the way architects see buildings — they don't see the pretty facade, they see structural weaknesses. Here's what really drives a hacker's approach.</p>
-        <div class="fp-meta">April 2026 · 5 min read</div>
-      </div>
-    </a>
+    <div class="blog-posts" id="blogPosts">
+      <p class="blog-empty" id="blogEmpty" hidden>No articles match these filters. Try another search or choose All Posts.</p>
 
-    <!-- Blog Grid -->
-    <div class="blog-grid">
+      <!-- Featured Post -->
+      <a href="blog/how-hackers-think.html" class="featured-post" data-category="cyber">
+        <div class="fp-img"><img src="blog/images/hackers-think.png" alt="How Hackers Think" fetchpriority="high"></div>
+        <div class="fp-body">
+          <div class="fp-badge">Featured • Cybersecurity</div>
+          <h2>How Hackers Actually Think</h2>
+          <p>It's not about the hoodie. It's about the mindset. Hackers see systems the way architects see buildings — they don't see the pretty facade, they see structural weaknesses. Here's what really drives a hacker's approach.</p>
+          <div class="fp-meta">April 2026 · 5 min read</div>
+        </div>
+      </a>
+
+      <!-- Blog Grid -->
+      <div class="blog-grid">
       <a href="blog/password-already-broken.html" class="blog-card" data-category="cyber">
         <div class="bc-img"><img src="blog/images/password-broken.png" alt="Password Security" loading="lazy" decoding="async"></div>
         <div class="bc-body">
@@ -124,6 +136,7 @@
           <div class="bc-date">January 2026 · 6 min read</div>
         </div>
       </a>
+      </div>
     </div>
   </div>
 </section>
